@@ -1,0 +1,361 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mshwarii - Payment</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Mali', cursive;
+    background: #E8F7EF;
+    color: #006B3F;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    background: #00A651;
+    color: white;
+    padding: 20px;
+    text-align: center;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.container {
+    width: 92%;
+    max-width: 480px;
+    margin: 25px auto;
+    background: white;
+    padding: 22px;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 18px;
+    font-size: 21px;
+}
+
+.summary {
+    background: #E8F7EF;
+    border: 1px solid #c5e9d5;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.summary p {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 8px 0;
+    font-size: 14px;
+}
+
+.summary strong {
+    text-align: right;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #b9d9c7;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 16px;
+    outline: none;
+    margin-bottom: 16px;
+}
+
+input:focus {
+    border-color: #00A651;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 9px;
+    background: #00A651;
+    color: white;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.status {
+    display: none;
+    margin-top: 17px;
+    padding: 13px;
+    border-radius: 9px;
+    background: #E8F7EF;
+    font-size: 13px;
+    text-align: center;
+    line-height: 1.6;
+}
+
+footer {
+    margin-top: auto;
+    text-align: center;
+    padding: 18px;
+    font-size: 11px;
+    color: #47765c;
+}
+</style>
+</head>
+
+<body>
+
+<header>MSHWARII</header>
+
+<div class="container">
+
+    <h2>Payment Details</h2>
+
+    <div class="summary">
+        <p>
+            <span>Selected Limit</span>
+            <strong id="selectedLimit">Loading...</strong>
+        </p>
+
+        <p>
+            <span>Processing Fee</span>
+            <strong id="serviceFee">Loading...</strong>
+        </p>
+    </div>
+
+    <form id="paymentForm">
+        <label for="phone">M-PESA Phone Number</label>
+
+        <input
+            type="tel"
+            id="phone"
+            placeholder="07XXXXXXXX"
+            maxlength="10"
+            inputmode="numeric"
+            required
+        >
+
+        <button type="submit" id="payButton">
+            Proceed to Payment
+        </button>
+    </form>
+
+    <div class="status" id="status"></div>
+
+</div>
+
+<footer>
+    © 2026 Mshwarii. All rights reserved.
+</footer>
+
+<script>
+const BACKEND_URL = "https://fuliza-backend-1.onrender.com";
+
+const selectedLimit = sessionStorage.getItem("selectedLimit");
+const serviceFee = sessionStorage.getItem("serviceFee");
+
+const limitElement = document.getElementById("selectedLimit");
+const feeElement = document.getElementById("serviceFee");
+const paymentForm = document.getElementById("paymentForm");
+const payButton = document.getElementById("payButton");
+const statusBox = document.getElementById("status");
+const phoneInput = document.getElementById("phone");
+
+if (
+    !selectedLimit ||
+    !serviceFee ||
+    !Number.isFinite(Number(serviceFee)) ||
+    Number(serviceFee) <= 0
+) {
+    limitElement.textContent = "Not selected";
+    feeElement.textContent = "Not available";
+    payButton.disabled = true;
+    showStatus("Your selection is missing. Please return and select an option first.");
+} else {
+    limitElement.textContent =
+        "KSh " + Number(selectedLimit).toLocaleString("en-KE");
+
+    feeElement.textContent =
+        "KSh " + Number(serviceFee).toLocaleString("en-KE");
+}
+
+function showStatus(message) {
+    statusBox.style.display = "block";
+    statusBox.textContent = message;
+}
+
+function normalizePhone(phone) {
+    let cleaned = phone.replace(/\D/g, "");
+
+    if (cleaned.startsWith("0") && cleaned.length === 10) {
+        cleaned = "254" + cleaned.substring(1);
+    }
+
+    if (!/^254(7|1)\d{8}$/.test(cleaned)) {
+        return null;
+    }
+
+    return cleaned;
+}
+
+async function checkPaymentStatus(transactionId) {
+    const maxAttempts = 40;
+
+    for (let attempt = 0; attempt < maxAttempts; attempt++) {
+        await new Promise(resolve => setTimeout(resolve, 3000));
+
+        try {
+            const response = await fetch(
+                `${BACKEND_URL}/payment-status`,
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        transactionId: transactionId
+                    })
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    data.message || "Unable to check payment status."
+                );
+            }
+
+            const paymentStatus =
+                String(data.status || "").toUpperCase();
+
+            if (paymentStatus === "COMPLETED") {
+                showStatus("Payment confirmed. Redirecting...");
+                window.location.href = "delivery.html";
+                return;
+            }
+
+            if (
+                paymentStatus === "FAILED" ||
+                paymentStatus === "CANCELLED"
+            ) {
+                showStatus("Payment was not completed. Please try again.");
+                payButton.disabled = false;
+                payButton.textContent = "Try Again";
+                return;
+            }
+
+            showStatus(
+                "Waiting for payment confirmation. Check your phone for the M-PESA prompt."
+            );
+
+        } catch (error) {
+            showStatus("Checking payment confirmation...");
+        }
+    }
+
+    showStatus(
+        "Confirmation has not arrived yet. Please check your transaction status before attempting another payment."
+    );
+
+    payButton.disabled = false;
+    payButton.textContent = "Try Again";
+}
+
+paymentForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    if (!selectedLimit || !serviceFee) {
+        showStatus("Your selection is missing. Please go back and select an option.");
+        return;
+    }
+
+    const phone = normalizePhone(phoneInput.value);
+
+    if (!phone) {
+        showStatus("Enter a valid Kenyan phone number, for example 0712345678.");
+        return;
+    }
+
+    localStorage.setItem("paymentPhone", phone);
+
+    payButton.disabled = true;
+    payButton.textContent = "Processing...";
+
+    showStatus("Connecting to payment service. Please wait...");
+
+    try {
+        const response = await fetch(`${BACKEND_URL}/stk-push`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                phone: phone,
+                amount: Number(serviceFee)
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(
+                data.message || "Unable to initiate payment."
+            );
+        }
+
+        const transactionId =
+            data.transactionId || data.checkout_request_id;
+
+        if (!transactionId) {
+            throw new Error(
+                "The payment service did not return a transaction reference."
+            );
+        }
+
+        showStatus(
+            "Payment request sent. Check your phone and follow the M-PESA payment prompt."
+        );
+
+        await checkPaymentStatus(transactionId);
+
+    } catch (error) {
+        showStatus(
+            error.message || "Payment could not be initiated. Please try again."
+        );
+
+        payButton.disabled = false;
+        payButton.textContent = "Try Again";
+    }
+});
+</script>
+
+</body>
+</html>
