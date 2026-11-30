@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -21,12 +22,12 @@
     font-family:'Mali',cursive;
     color:#006B3F;
 }
+
 .container{
     width:92%;
     max-width:480px;
     margin:auto;
 }
- 
 
 header{
     background:#00A651;
@@ -34,7 +35,7 @@ header{
     padding:22px 0;
     border-bottom:1px solid #00A651;
     text-align:center;
-} 
+}
 
 .logo{
     font-size:25px;
@@ -105,7 +106,7 @@ header{
     border-radius:14px;
     box-shadow:0 3px 12px rgba(0,107,63,.08);
     border:1px solid #B7E5CC;
-} 
+}
 
 h1{
     font-size:22px;
@@ -150,11 +151,14 @@ h1{
     color:#00A651;
 }
 
+/* UPDATED PROCESSING FEE FONT */
+
 .fee{
     margin-top:5px;
     font-family:Arial,sans-serif;
-    font-size:13px;
-    color:#666;
+    font-size:14px;
+    font-weight:700;
+    color:#006B3F;
 }
 
 .selected{
@@ -179,7 +183,7 @@ h1{
 .continue-btn:disabled{
     background:#00A651;
     cursor:not-allowed;
-} 
+}
 
 .notice{
     margin-top:16px;
@@ -218,8 +222,6 @@ footer a{
     </div>
 </header>
 
-
-
         </div>
 
     </section>
@@ -229,7 +231,7 @@ footer a{
         <h1>Select Your Desired Limit</h1>
 
         <p class="description">
-            Choose your preferred limit 
+            Choose your preferred limit
         </p>
 
         <div class="options">
@@ -293,7 +295,6 @@ footer a{
         </button>
 
         <div class="notice">
-           
         </div>
 
     </section>
@@ -302,14 +303,13 @@ footer a{
 
 <footer>
 
-    <a href="#">Terms &amp; Conditions</a> 
-    <a href="#">Privacy Policy</a> 
+    <a href="#">Terms &amp; Conditions</a>
+    <a href="#">Privacy Policy</a>
     <a href="#">Support</a>
 
     <br>
 
-    
-    ©2026 Mshwari increament Portal. For assistance, contact us at WhatsApp +254 722 000 000  
+    ©2026 Mshwari increament Portal. For assistance, contact us at WhatsApp +254 722 000 000
 
 </footer>
 
@@ -324,7 +324,6 @@ const continueBtn =
 let selectedLimit = null;
 let selectedFee = null;
 
-
 /* Select an option */
 
 options.forEach(option => {
@@ -337,23 +336,18 @@ options.forEach(option => {
 
         option.classList.add("selected");
 
-        selectedLimit =
-            option.dataset.limit;
-
-        selectedFee =
-            option.dataset.fee;
+        selectedLimit = option.dataset.limit;
+        selectedFee = option.dataset.fee;
 
         continueBtn.disabled = false;
 
         continueBtn.textContent =
             "Continue with KSh " +
-            Number(selectedLimit)
-                .toLocaleString();
+            Number(selectedLimit).toLocaleString();
 
     });
 
 });
-
 
 /* Continue */
 
@@ -373,8 +367,7 @@ continueBtn.addEventListener("click", () => {
         selectedFee
     );
 
-    window.location.href =
-    "payment.html"; 
+    window.location.href = "payment.html";
 
 });
 
