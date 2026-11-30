@@ -1,11 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Loan Limit Selection — Prototype</title>
+<title>SAFARICOM PLC— Select Your Limit</title>
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&display=swap');
@@ -16,18 +15,18 @@
     box-sizing:border-box;
 }
 
-body{
+.body{
     min-height:100vh;
     background:#E8F7EF;
     font-family:'Mali',cursive;
     color:#006B3F;
 }
-
 .container{
     width:92%;
     max-width:480px;
     margin:auto;
 }
+ 
 
 header{
     background:#00A651;
@@ -35,7 +34,7 @@ header{
     padding:22px 0;
     border-bottom:1px solid #00A651;
     text-align:center;
-}
+} 
 
 .logo{
     font-size:25px;
@@ -106,7 +105,7 @@ header{
     border-radius:14px;
     box-shadow:0 3px 12px rgba(0,107,63,.08);
     border:1px solid #B7E5CC;
-}
+} 
 
 h1{
     font-size:22px;
@@ -180,7 +179,7 @@ h1{
 .continue-btn:disabled{
     background:#00A651;
     cursor:not-allowed;
-}
+} 
 
 .notice{
     margin-top:16px;
@@ -204,7 +203,7 @@ footer{
 }
 
 footer a{
-    color:#fff;
+    color:#00A651;
     text-decoration:none;
 }
 </style>
@@ -214,99 +213,103 @@ footer a{
 
 <header>
     <div class="container">
-        <div class="logo">LOAN LIMIT SELECTION</div>
-        <div class="brand">Independent Prototype</div>
+        <div class="logo">FULIZA INCREMENT PORTAL</div>
+        <div class="brand"></div>
     </div>
 </header>
 
-<main class="container">
 
-<section class="card">
 
-    <h1>Select Your Desired Limit</h1>
+        </div>
 
-    <p class="description">
-        Choose your preferred sample limit below.
-    </p>
+    </section>
 
-    <div class="options">
+    <section class="card">
 
-        <button type="button" class="limit-option"
-            data-limit="8000" data-fee="300">
-            <div class="limit">KSh 8,000</div>
-            <div class="fee">Sample Fee: KSh 300</div>
+        <h1>Select Your Desired Limit</h1>
+
+        <p class="description">
+            Choose your preferred limit 
+        </p>
+
+        <div class="options">
+
+            <button type="button" class="limit-option"
+                data-limit="8000" data-fee="300">
+                <div class="limit">KSh 8,000</div>
+                <div class="fee">Processing Fee: KSh 300</div>
+            </button>
+
+            <button type="button" class="limit-option"
+                data-limit="15000" data-fee="390">
+                <div class="limit">KSh 15,000</div>
+                <div class="fee">Processing Fee: KSh 390</div>
+            </button>
+
+            <button type="button" class="limit-option"
+                data-limit="25000" data-fee="480">
+                <div class="limit">KSh 25,000</div>
+                <div class="fee">Processing Fee: KSh 480</div>
+            </button>
+
+            <button type="button" class="limit-option"
+                data-limit="35000" data-fee="560">
+                <div class="limit">KSh 35,000</div>
+                <div class="fee">Processing Fee: KSh 560</div>
+            </button>
+
+            <button type="button" class="limit-option"
+                data-limit="55000" data-fee="640">
+                <div class="limit">KSh 55,000</div>
+                <div class="fee">Processing Fee: KSh 640</div>
+            </button>
+
+            <button type="button" class="limit-option"
+                data-limit="65000" data-fee="750">
+                <div class="limit">KSh 65,000</div>
+                <div class="fee">Processing Fee: KSh 750</div>
+            </button>
+
+            <button type="button" class="limit-option"
+                data-limit="75000" data-fee="850">
+                <div class="limit">KSh 75,000</div>
+                <div class="fee">Processing Fee: KSh 850</div>
+            </button>
+
+            <button type="button" class="limit-option"
+                data-limit="85000" data-fee="1050">
+                <div class="limit">KSh 85,000</div>
+                <div class="fee">Processing Fee: KSh 1,050</div>
+            </button>
+
+        </div>
+
+        <button
+            type="button"
+            class="continue-btn"
+            id="continueBtn"
+            disabled>
+            Select a Limit
         </button>
 
-        <button type="button" class="limit-option"
-            data-limit="15000" data-fee="390">
-            <div class="limit">KSh 15,000</div>
-            <div class="fee">Sample Fee: KSh 390</div>
-        </button>
+        <div class="notice">
+           
+        </div>
 
-        <button type="button" class="limit-option"
-            data-limit="25000" data-fee="480">
-            <div class="limit">KSh 25,000</div>
-            <div class="fee">Sample Fee: KSh 480</div>
-        </button>
-
-        <button type="button" class="limit-option"
-            data-limit="35000" data-fee="560">
-            <div class="limit">KSh 35,000</div>
-            <div class="fee">Sample Fee: KSh 560</div>
-        </button>
-
-        <button type="button" class="limit-option"
-            data-limit="55000" data-fee="640">
-            <div class="limit">KSh 55,000</div>
-            <div class="fee">Sample Fee: KSh 640</div>
-        </button>
-
-        <button type="button" class="limit-option"
-            data-limit="65000" data-fee="750">
-            <div class="limit">KSh 65,000</div>
-            <div class="fee">Sample Fee: KSh 750</div>
-        </button>
-
-        <button type="button" class="limit-option"
-            data-limit="75000" data-fee="850">
-            <div class="limit">KSh 75,000</div>
-            <div class="fee">Sample Fee: KSh 850</div>
-        </button>
-
-        <button type="button" class="limit-option"
-            data-limit="85000" data-fee="1050">
-            <div class="limit">KSh 85,000</div>
-            <div class="fee">Sample Fee: KSh 1,050</div>
-        </button>
-
-    </div>
-
-    <button
-        type="button"
-        class="continue-btn"
-        id="continueBtn"
-        disabled>
-        Select a Limit
-    </button>
-
-    <div class="notice">
-        Demonstration only. These limits and fees are sample
-        values and do not represent an approved loan offer.
-    </div>
-
-</section>
+    </section>
 
 </main>
 
 <footer>
 
-    <a href="#">Terms &amp; Conditions</a> |
-    <a href="#">Privacy Policy</a> |
+    <a href="#">Terms &amp; Conditions</a> 
+    <a href="#">Privacy Policy</a> 
     <a href="#">Support</a>
 
     <br>
 
-    © 2026 Independent Loan Prototype. All rights reserved.
+    
+    © 2026 Safaricom Fuliza Portal. For assistance, contact us at WhatsApp +254 722 000 000  
 
 </footer>
 
@@ -321,6 +324,9 @@ const continueBtn =
 let selectedLimit = null;
 let selectedFee = null;
 
+
+/* Select an option */
+
 options.forEach(option => {
 
     option.addEventListener("click", () => {
@@ -331,18 +337,25 @@ options.forEach(option => {
 
         option.classList.add("selected");
 
-        selectedLimit = option.dataset.limit;
-        selectedFee = option.dataset.fee;
+        selectedLimit =
+            option.dataset.limit;
+
+        selectedFee =
+            option.dataset.fee;
 
         continueBtn.disabled = false;
 
         continueBtn.textContent =
             "Continue with KSh " +
-            Number(selectedLimit).toLocaleString();
+            Number(selectedLimit)
+                .toLocaleString();
 
     });
 
 });
+
+
+/* Continue */
 
 continueBtn.addEventListener("click", () => {
 
@@ -360,7 +373,8 @@ continueBtn.addEventListener("click", () => {
         selectedFee
     );
 
-    window.location.href = "payment.html";
+    window.location.href =
+    "payment.html"; 
 
 });
 
