@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Mshwari INCREMENT FINAL PAGE</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    background:#eef4f8;
+    font-family:'Mali',cursive;
+    color:#16445b;
+    padding:16px 10px;
+}
+
+.container{
+    width:92%;
+    max-width:480px;
+    margin:40px auto;
+}
+
+.card{
+    background:#fff;
+    padding:28px 20px;
+    border-radius:14px;
+    text-align:center;
+    border:1px solid #e0e8ed;
+    box-shadow:0 2px 10px rgba(0,0,0,.07);
+}
+
+.success{
+    width:70px;
+    height:70px;
+    margin:0 auto 18px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#eef4f8;
+    border:1px solid #e0e8ed;
+    color:#125d83;
+    font-size:38px;
+    font-weight:bold;
+}
+
+h1{
+    margin:0 0 16px;
+    color:#16445b;
+    font-size:25px;
+    font-weight:700;
+}
+
+p{
+    color:#666;
+    font-family:Arial,sans-serif;
+    font-size:14px;
+    line-height:1.6;
+    margin:12px 0;
+}
+
+#name{
+    color:#125d83;
+}
+
+button{
+    width:100%;
+    margin-top:20px;
+    padding:15px;
+    border:none;
+    border-radius:14px;
+    background:#125d83;
+    color:#fff;
+    font-family:'Mali',cursive;
+    font-size:20px;
+    font-weight:600;
+    cursor:pointer;
+    box-shadow:0 2px 8px rgba(0,0,0,.08);
+}
+
+button:hover{
+    background:#16445b;
+}
+
+.notice{
+    margin-top:18px;
+    padding:12px;
+    border-radius:9px;
+    background:#eef4f8;
+    border:1px solid #e0e8ed;
+    color:#777;
+    font-family:Arial,sans-serif;
+    font-size:11px;
+    line-height:1.5;
+}
+
+@media(max-width:360px){
+
+    body{
+        padding:10px 7px;
+    }
+
+    .card{
+        padding:22px 15px;
+    }
+
+    h1{
+        font-size:22px;
+    }
+
+    button{
+        padding:14px;
+        font-size:18px;
+    }
+}
+</style> 
+
+
+
+
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+<div class="card">
+
+
+<div class="success">
+    ✓
+</div>
+
+
+<h1>
+    Payment Successful
+</h1>
+
+
+<p>
+    Congratulations
+    <b>
+        <span id="name"></span>
+    </b>!
+</p>
+
+
+<p>
+    Your payment has been received successfully.
+</p>
+
+
+<p>
+    Your Mshwari increment request has been submitted successfully.
+</p>
+
+
+<p>
+    Your request is now complete. Any further communication will be provided according to the terms of the  service.
+</p>
+
+
+<button onclick="finish()">
+    OK
+</button>
+
+
+<div class="notice">
+
+© 2026 Safaricom PLC. All rights reserved.
+
+</div>
+
+
+</div>
+
+</div>
+
+
+<script>
+
+
+const applicant =
+    localStorage.getItem("applicantName") ||
+    localStorage.getItem("fullName") ||
+    "Applicant";
+
+
+document.getElementById("name").textContent =
+    applicant;
+
+
+function finish(){
+
+    alert(
+        "Thank you for choosing mshwari increment 
+    );
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>
