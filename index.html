@@ -1,13 +1,26 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>M-Shwari Increment | APPLY NOW</title>
+<title>M-Shwari Information | Get Started</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&display=swap');
+:root{
+    --green:#008C45;
+    --dark:#005C32;
+    --light:#EAF8F0;
+    --gold:#F5C542;
+    --text:#183B2B;
+    --muted:#718078;
+    --white:#FFFFFF;
+}
 
 *{
     margin:0;
@@ -15,151 +28,250 @@
     box-sizing:border-box;
 }
 
-
 body{
-    font-family:'Mali',cursive;
-    background:#E8F7EF;
-    color:#006B3F;
+    font-family:'Inter',sans-serif;
+    background:#F3F8F5;
+    color:var(--text);
+    min-height:100vh;
 }
 
-
 .container{
-    width:92%;
+    width:91%;
     max-width:480px;
     margin:auto;
 }
+
+/* HEADER */
+
 header{
-    background:#00A651;
-    color:#fff;
-    padding:8px 0; 
-    overflow:hidden;
-    border-bottom:1px solid #00A651;
+    background:linear-gradient(135deg,#006B39,#009C50);
+    padding:17px 0 25px;
+    border-radius:0 0 25px 25px;
 }
 
-    .logo{
-    width:100%;
-    text-align:center;
-    line-height:1;
-}
-
-.logo img{
-    width:100%;
-    max-width:390px;
-    height:300px;
-    object-fit:contain;
-    display:block;
-    margin:0 auto;
-    border-radius:12px;
+.topbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    color:white;
+    margin-bottom:15px;
 }
 
 .brand{
-    width:100%;
-    font-size:20px;
-    font-weight:700;
-    text-align:left;
-    white-space:nowrap;
-    margin-bottom:10px;
-    color:#fff;
+    font-size:16px;
+    font-weight:800;
+    letter-spacing:.5px;
 }
 
-.notification{
+.header-tag{
+    font-size:10px;
+    background:rgba(255,255,255,.15);
+    border:1px solid rgba(255,255,255,.25);
+    padding:7px 10px;
+    border-radius:30px;
+}
+
+/* LOGO */
+
+.logo{
     background:white;
-    margin:18px 0;
-    padding:14px;
-    border-radius:10px;
-    box-shadow:0 2px 8px rgba(0,0,0,.08);
-    font-size:14px;
+    border-radius:18px;
+    padding:12px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    box-shadow:0 8px 25px rgba(0,0,0,.12);
 }
 
+.logo img{
+    display:block;
+    width:100%;
+    max-width:290px;
+    height:155px;
+    object-fit:contain;
+}
+
+/* MAIN */
+
+main{
+    padding-top:24px;
+    padding-bottom:30px;
+}
+
+.intro{
+    margin-bottom:18px;
+}
+
+.intro-label{
+    display:inline-block;
+    color:var(--green);
+    background:#DDF3E6;
+    padding:7px 11px;
+    border-radius:30px;
+    font-size:11px;
+    font-weight:700;
+    margin-bottom:12px;
+}
 
 .hero{
     background:white;
-    border-radius:14px;
-    padding:18px 16px; 
-    text-align:center;
-    box-shadow:0 2px 10px rgba(0,0,0,.07);
-    margin-top:0; 
+    padding:25px 19px;
+    border-radius:20px;
+    box-shadow:0 5px 22px rgba(0,65,35,.06);
+    border:1px solid #E7F0EA;
+    text-align:left;
 }
-
 
 h1{
     font-size:25px;
-    font-weight:700;
-    margin-bottom:15px;
-    color:#006B3F;
-    line-height:1.3;
+    line-height:1.35;
+    font-weight:800;
+    letter-spacing:-.8px;
+    color:#075D35;
+    margin-bottom:12px;
 }
 
 .description{
-    color:#666;
-    font-family:Arial,sans-serif;
-    font-size:16px;
-    line-height:1.6;
-    margin-bottom:24px;
-} 
-
-.btn{
-    display:block;
-    width:100%;
-    padding:15px;
-    border:0;
-    border-radius:14px;
-    background:#00A651;
-    color:#fff;
-    font-family:'Mali',cursive;
-    font-size:20px;
-    font-weight:600;
-    cursor:pointer;
-    text-decoration:none;
-    text-align:center;
+    font-size:14px;
+    color:var(--muted);
+    line-height:1.8;
+    margin-bottom:22px;
 }
 
+/* BUTTON */
+
+.btn{
+    display:flex;
+    width:100%;
+    min-height:54px;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    border-radius:13px;
+    background:linear-gradient(135deg,#008C45,#00A956);
+    color:white;
+    text-decoration:none;
+    font-size:15px;
+    font-weight:700;
+    box-shadow:0 6px 15px rgba(0,140,69,.20);
+    transition:.25s;
+}
+
+.btn:active{
+    transform:scale(.98);
+}
+
+.arrow{
+    font-size:20px;
+}
+
+/* INFORMATION CARD */
+
 .services{
-    margin-top:18px;
-    background:#fff;
-    padding:14px 16px; 
-    border-radius:14px;
-    border:1px solid #D0EBDD;
-    box-shadow:0 2px 10px rgba(0,0,0,.05);
+    margin-top:17px;
+    background:white;
+    border:1px solid #E4EEE7;
+    border-radius:19px;
+    padding:20px 18px;
+    box-shadow:0 5px 18px rgba(0,65,35,.04);
+}
+
+.section-title{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:12px;
+}
+
+.icon{
+    width:39px;
+    height:39px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    border-radius:12px;
+    background:#E5F6EB;
+    font-size:20px;
 }
 
 .services h2{
-    font-size:20px;
-    font-weight:700;
-    color:#006B3F;
-    margin-bottom:10px;
-} 
+    font-size:17px;
+    font-weight:800;
+    color:#075D35;
+}
 
 .services p{
-    color:#666;
-    font-family:Arial,sans-serif;
-    line-height:1.6;
-    font-size:14px;
-} 
-
-
-   footer{
-    text-align:center;
-    padding:14px 12px 20px;
-    color:#fff;
-    background:#00A651;
-    font-family:Arial,sans-serif;
-    font-size:12px;
+    font-size:13px;
+    color:var(--muted);
     line-height:1.8;
 }
 
-footer a{
-    color:#fff;
-    text-decoration:none;
+/* SERVICE POINTS */
+
+.features{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:11px;
+    margin-top:17px;
 }
 
-footer .phone{
-    display:block;
-    margin-top:4px;
-    white-space:nowrap;
+.feature{
+    background:#FFFFFF;
+    padding:15px 12px;
+    border:1px solid #E5EEE8;
+    border-radius:15px;
+}
+
+.feature-icon{
+    font-size:21px;
+    margin-bottom:9px;
+}
+
+.feature h3{
+    font-size:12px;
+    color:#075D35;
+    margin-bottom:5px;
+}
+
+.feature p{
+    font-size:11px;
+    color:var(--muted);
+    line-height:1.6;
+}
+
+/* FOOTER */
+
+footer{
+    background:#064C2D;
+    padding:22px 15px;
+    text-align:center;
+    color:rgba(255,255,255,.8);
+    font-size:11px;
+    line-height:2;
+    margin-top:15px;
+}
+
+footer a{
+    color:white;
+    text-decoration:none;
+    margin:0 5px;
+}
+
+footer .copyright{
+    margin-top:10px;
+    color:rgba(255,255,255,.65);
+}
+
+@media(max-width:360px){
+    h1{
+        font-size:22px;
+    }
+
+    .logo img{
+        height:130px;
+    }
 }
 </style>
-    
 </head>
 
 <body>
@@ -167,42 +279,82 @@ footer .phone{
 <header>
     <div class="container">
 
-        <div class="brand">M-SHWARI INCREMENT</div>
+        <div class="topbar">
+            <div class="brand">M-SHWARI INFORMATION</div>
+            <div class="header-tag">FINANCIAL INFORMATION</div>
+        </div>
 
         <div class="logo">
-            <img src="logo20.png" alt="M-Shwari Increment Logo">
+            <img src="logo20.png" alt="Page logo">
         </div>
 
     </div>
-</header> 
+</header>
 
 <main class="container">
 
-    <section class="hero">
+    <section class="intro">
+        <span class="intro-label">WELCOME</span>
 
-        <h1>Explore Ways to Improve Your M-Shwari Limit</h1>
+        <div class="hero">
 
-        <p class="description">
-            Check your M-Shwari loan information, understand
-            eligibility requirements, and explore options for
-            managing your borrowing profile.
-        </p>
+            <h1>Understand Your M-Shwari Limit</h1>
 
-        <a href="verify.html" class="btn">
-            Get Started
-        </a> 
+            <p class="description">
+                Learn about M-Shwari loan limits, eligibility
+                requirements and responsible borrowing.
+                Access useful information to help you understand
+                and manage your financial profile.
+            </p>
 
+            <a href="verify.html" class="btn">
+                Continue
+                <span class="arrow">→</span>
+            </a>
+
+        </div>
     </section>
 
     <section class="services">
 
-        <h2>Discover Our Services</h2>
+        <div class="section-title">
+            <div class="icon">✦</div>
+            <h2>Explore Our Information</h2>
+        </div>
 
         <p>
-            Access helpful information, review available services,
-            understand loan eligibility, and learn how to manage
-            your financial profile conveniently and securely.
+            Discover helpful information about available
+            financial services, borrowing requirements and
+            ways to manage your M-Shwari account responsibly.
         </p>
+
+    </section>
+
+    <section class="features">
+
+        <div class="feature">
+            <div class="feature-icon">📋</div>
+            <h3>Eligibility Guide</h3>
+            <p>Understand general borrowing requirements.</p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">📊</div>
+            <h3>Loan Information</h3>
+            <p>Learn how loan limits and accounts work.</p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">🔒</div>
+            <h3>Account Safety</h3>
+            <p>Protect your personal financial information.</p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">💡</div>
+            <h3>Financial Tips</h3>
+            <p>Explore responsible borrowing practices.</p>
+        </div>
 
     </section>
 
@@ -214,9 +366,9 @@ footer .phone{
     <a href="#">Privacy Policy</a> |
     <a href="#">Support</a>
 
-    <br>
-
-    © 2026 M-Shwari Increment.
+    <div class="copyright">
+        © 2026 M-Shwari Information. All rights reserved.
+    </div>
 
 </footer>
 
